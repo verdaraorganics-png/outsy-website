@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outsy: car meets, run clubs and what's on in Brisbane</title>
+<meta name="description" content="Outsy shows you car meets, run clubs, group rides and what's on around Brisbane, on a list and a map. Coming soon. Join the waitlist.">
+<meta name="theme-color" content="#0A0B1E">
+<!-- What shows when someone shares the link (iMessage, Instagram, Facebook...) -->
+<meta property="og:title" content="Outsy: what's on in Brisbane">
+<meta property="og:description" content="Car meets, run clubs, group rides and more, on a list and a map. Coming soon to Brisbane.">
+<meta property="og:image" content="https://outsyapp.com/images/share.png">
+<meta property="og:url" content="https://outsyapp.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://outsyapp.com/">
+<meta property="og:site_name" content="Outsy">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Outsy: what's on in Brisbane">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Outsy home">
+      <img src="images/icon-192.png" alt="" width="36" height="36">
+      <span>Outsy</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#organisers">For organisers</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-grad" href="#join">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+
+<!-- HERO: what Outsy is, plus the first waitlist form -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="badge">Coming soon to Brisbane</span>
+      <h1 class="display">Get out there.<br><span class="grad">Brisbane's on tonight.</span></h1>
+      <p class="lead soft">Outsy shows you car meets, run clubs, group rides and what's on around Brisbane, on a list and a map. Pick what you're into, tap "I'm going", and we'll remind you before it starts.</p>
+      <!-- The form is handled by waitlist.js. Without JavaScript it falls back to emailing us. -->
+      <form class="waitlist" data-waitlist action="mailto:hello@outsyapp.com?subject=Add%20me%20to%20the%20Outsy%20waitlist" method="post" enctype="text/plain">
+        <label class="visually-hidden" for="email-top">Your email</label>
+        <input id="email-top" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@email.com" aria-describedby="msg-top">
+        <button class="btn btn-grad" type="submit">Tell me when it's live</button>
+      </form>
+      <p class="waitlist-msg" id="msg-top" role="status">One email when we launch. No spam. <a href="privacy.html#website-waitlist">How we use it</a>.</p>
+    </div>
+
+    <div class="phone-col" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-head"><b>For you</b><span>Everything</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFC21A;color:#0A0B1E">Car meets</span>
+            <span class="chip" style="background:#4A12E0">Run clubs</span>
+            <span class="chip" style="background:#D61F9C">Rides</span>
+          </div>
+          <div class="ev"><small style="color:#FFC21A">SAT 7:00 PM · 18+</small><b>Night car meet</b><span>Northside · 4.2 km</span></div>
+          <div class="ev"><small style="color:#A78BFA">SUN 6:00 AM · ALL AGES</small><b>River loop run club</b><span>South Bank · 1.8 km</span></div>
+          <div class="ev"><small style="color:#FF7A9F">SUN 9:00 AM · 16+</small><b>E-bike coffee ride</b><span>New Farm · 3.0 km</span></div>
+          <div class="tabbar"><span>Events</span><span>Map</span><i>+</i><span>Going</span><span>Me</span></div>
+        </div>
+      </div>
+      <p class="faint">Example events, to show the look</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats alt" aria-label="What's on Outsy">
+  <div class="wrap">
+    <span class="faint">Starting with</span>
+    <ul>
+      <li>Car meets</li><li>Bike meets</li><li>Run clubs</li><li>Walks</li><li>E-bike rides</li><li>Council "What's on"</li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: the logo's tagline -->
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="display">Plan. Meet. Enjoy.</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon" style="background:#4A12E0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Plan</h3>
+        <p>Tell Outsy what you're into. Your "For you" feed shows those events anywhere in Brisbane, with how far away each one is.</p>
+      </div>
+      <div class="card">
+        <div class="icon" style="background:#D61F9C"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <h3>Meet</h3>
+        <p>Tap "I'm going" and get a reminder the day before and an hour before. See it on the map, then just show up.</p>
+      </div>
+      <div class="card">
+        <div class="icon" style="background:#FF7A1A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg></div>
+        <h3>Enjoy</h3>
+        <p>Check in when you get there to collect badges and count your hours out. No leaderboards, no pressure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">What's inside</p>
+    <h2 class="display" style="max-width:720px">Everything on in Brisbane, <span class="grad">in one place.</span></h2>
+    <div class="tiles">
+      <div><h3>A map of what's nearby</h3><p>See every event around you as pins, or flip to the list.</p></div>
+      <div><h3>Council events built in</h3><p>Over 1,500 Brisbane City Council "What's on" events, updated twice a day.</p></div>
+      <div><h3>Reminders you'll actually use</h3><p>24 hours and 1 hour before anything you're going to.</p></div>
+      <div><h3>Badges and stats</h3><p>Events joined and hours out. Show them off or keep them private.</p></div>
+      <div><h3>Find your people</h3><p>Profiles and follows for adults, with public or private accounts.</p></div>
+      <div><h3>Free to use</h3><p>Paid events link straight to the host's own ticket page.</p></div>
+    </div>
+
+    <!-- COMING SOON: features on the roadmap. Move one up into the tiles above when it ships. -->
+    <h3 class="soon-title">Coming soon</h3>
+    <div class="tiles soon">
+      <div><span class="soon-tag">Soon</span><h4>Verified organisers</h4><p>A tick for well-known clubs and brands, so you know a meet is the real thing.</p></div>
+      <div><span class="soon-tag">Soon</span><h4>Weekly events</h4><p>Run clubs and regular meets that repeat every week, without reposting.</p></div>
+      <div><span class="soon-tag">Soon</span><h4>Organiser pages</h4><p>See everything a club or crew has coming up, in one place.</p></div>
+      <div><span class="soon-tag">Soon</span><h4>Meet new people</h4><p>More hangouts for making friends, not just going to events.</p></div>
+      <div><span class="soon-tag">Soon</span><h4>More of Brisbane</h4><p>More categories beyond cars, runs and rides, based on what you ask for.</p></div>
+      <div><span class="soon-tag">Soon</span><h4>Age checks</h4><p>A quick, private ID check so 18+ events really are 18+.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR ORGANISERS -->
+<section class="section" id="organisers">
+  <div class="wrap">
+    <div class="org">
+      <div class="org-inner">
+        <div>
+          <p class="eyebrow" style="color:#FFC21A">For organisers</p>
+          <h2 class="display" style="margin-top:10px">Run a meet, a club or a ride? Post it free.</h2>
+          <p class="soft" style="margin-top:16px;font-size:17px">Put your event in front of people nearby who already like what you do. You pick the age rating (All ages, 16+ or 18+) and see how many are going.</p>
+        </div>
+        <ul>
+          <li class="tick">Free to post</li>
+          <li class="tick">Link your own ticket page</li>
+          <li class="tick">Verified tick for known brands, coming soon</li>
+          <li style="margin-top:10px"><a class="btn btn-white" href="mailto:hello@outsyapp.com?subject=I%20run%20events%20in%20Brisbane">Be a founding organiser</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY AND PRIVACY -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Safe by design</p>
+    <h2 class="display">Your nights out stay yours.</h2>
+    <div class="points">
+      <div style="border-color:#8B5CF6"><h3>Age-rated events</h3><p>Every event is All ages, 16+ or 18+. You only see what fits your age.</p></div>
+      <div style="border-color:#D61F9C"><h3>No one sees where you went</h3><p>Others only ever see your totals and badges, never which events, venues or times.</p></div>
+      <div style="border-color:#FF7A1A"><h3>No tracking</h3><p>Location is read once when you check in, never in the background and never saved.</p></div>
+      <div style="border-color:#FFC21A"><h3>Separate under-18s</h3><p>Adults and 16 to 17 year olds can't find or follow each other.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (details/summary opens and closes without any JavaScript) -->
+<section class="section alt" id="faq">
+  <div class="wrap narrow">
+    <h2 class="display" style="text-align:center">Questions</h2>
+    <div class="faq">
+      <details><summary>When does Outsy launch?</summary><p>Soon. Join the waitlist and we'll email you the day it's in the App Store.</p></details>
+      <details><summary>Is it free?</summary><p>Yes, for people going to events and for organisers posting them.</p></details>
+      <details><summary>How old do I need to be?</summary><p>Anyone can browse All ages events without an account. You need to be 16 to make an account, and 18 for profiles and 18+ events.</p></details>
+      <details><summary>Is it only Brisbane?</summary><p>For now, yes. We'd rather get one city right first.</p></details>
+      <details id="delete"><summary>How do I delete my account?</summary><p>In the app go to Account, then "Delete my account". Or email <a href="mailto:hello@outsyapp.com">hello@outsyapp.com</a> from the address you signed up with and we'll delete it for you.</p></details>
+      <details><summary>How do I get help or report a problem?</summary><p>Email <a href="mailto:hello@outsyapp.com">hello@outsyapp.com</a>. To report an event, open it in the app and tap "Report this event".</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- LAST CALL: second waitlist form -->
+<section class="section center" id="join" style="text-align:center">
+  <div class="wrap">
+    <img src="images/icon-176.png" alt="Outsy app icon" width="88" height="88" loading="lazy" decoding="async" style="border-radius:24px">
+    <h2 class="display" style="font-size:clamp(36px,6vw,52px);margin-top:26px">Be first out <span class="grad">the door.</span></h2>
+    <p class="soft" style="margin:16px auto 0;font-size:18px;max-width:520px">Get one email when Outsy lands in the App Store.</p>
+    <form class="waitlist" data-waitlist action="mailto:hello@outsyapp.com?subject=Add%20me%20to%20the%20Outsy%20waitlist" method="post" enctype="text/plain">
+      <label class="visually-hidden" for="email-bottom">Your email</label>
+      <input id="email-bottom" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@email.com" aria-describedby="msg-bottom">
+      <button class="btn btn-grad" type="submit">Join the waitlist</button>
+    </form>
+    <p class="waitlist-msg" id="msg-bottom" role="status">One email when we launch. No spam.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div style="flex:1 1 320px">
+      <b>Outsy</b>
+      <p style="margin-top:8px">Made in Brisbane. Council events include Brisbane City Council "What's on" data, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="#delete">Delete my account</a>
+      <a href="mailto:hello@outsyapp.com">hello@outsyapp.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
