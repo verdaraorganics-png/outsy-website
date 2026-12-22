@@ -13,6 +13,18 @@
   var config = window.OUTSY_CONFIG || {};
   var canSave = Boolean(config.supabaseUrl && config.supabaseKey);
 
+  // Calls one of our Supabase functions (join_waitlist or send_suggestion).
+  // Fails if Supabase says no (for example, a badly typed email).
+  function callSupabase(name, body) {
+    return fetch(config.supabaseUrl + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: config.supabaseKey },
+      body: JSON.stringify(body),
+    }).then(function (response) {
+      if (!response.ok) throw new Error('status ' + response.status);
+    });
+  }
+
   document.querySelectorAll('form[data-waitlist]').forEach(function (form) {
     // The message line right after this form.
     var message = form.nextElementSibling;
@@ -32,13 +44,8 @@
       message.className = 'waitlist-msg';
       message.textContent = 'Adding you...';
 
-      fetch(config.supabaseUrl + '/rest/v1/rpc/join_waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: config.supabaseKey },
-        body: JSON.stringify({ p_email: email, p_source: 'website' }),
-      })
-        .then(function (response) {
-          if (!response.ok) throw new Error('status ' + response.status);
+      callSupabase('join_waitlist', { p_email: email, p_source: 'website' })
+        .then(function () {
           // Swap the form for a thank-you note.
           form.remove();
           message.className = 'waitlist-msg ok';
@@ -80,18 +87,11 @@
 
       button.disabled = true;
       form.setAttribute('aria-busy', 'true');
-      box.removeAttribute('aria-invalid');
-      emailInput.removeAttribute('aria-invalid');
       message.className = 'waitlist-msg';
       message.textContent = 'Sending...';
 
-      fetch(config.supabaseUrl + '/rest/v1/rpc/send_suggestion', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: config.supabaseKey },
-        body: JSON.stringify({ p_suggestion: idea, p_email: emailInput.value.trim() || null }),
-      })
-        .then(function (response) {
-          if (!response.ok) throw new Error('status ' + response.status);
+      callSupabase('send_suggestion', { p_suggestion: idea, p_email: emailInput.value.trim() || null })
+        .then(function () {
           form.remove();
           message.className = 'waitlist-msg ok';
           message.textContent = 'Thanks! We read every one.';
@@ -100,7 +100,8 @@
           button.disabled = false;
           form.removeAttribute('aria-busy');
           message.className = 'waitlist-msg err';
-          message.textContent = "That didn't send. Check the email (or leave it empty) and try again.";
+          message.textContent =
+            "That didn't send. If you added an email, check it (or leave it empty). Otherwise, wait a little and try again.";
         });
     });
   });
