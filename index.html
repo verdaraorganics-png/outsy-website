@@ -176,6 +176,25 @@
   </div>
 </section>
 
+<!-- SUGGESTIONS: what people would go to. Saved privately (send_suggestion in supabase/fix-12-suggestions.sql). -->
+<section class="section" id="suggest">
+  <div class="wrap narrow">
+    <p class="eyebrow">Tell us</p>
+    <h2 class="display">What would get you <span class="grad">off the couch</span> this weekend?</h2>
+    <p class="soft" style="margin-top:16px;font-size:17px">A car meet in your suburb, a sunrise run, something we haven't thought of? Tell us and we'll chase the organisers.</p>
+    <form class="suggest" data-suggest action="mailto:hello@outsyapp.com?subject=An%20idea%20for%20Outsy" method="post" enctype="text/plain">
+      <label class="visually-hidden" for="suggestion">Your idea</label>
+      <textarea id="suggestion" name="suggestion" required minlength="3" maxlength="500" rows="4" placeholder="e.g. A Friday night run club in New Farm" aria-describedby="msg-suggest"></textarea>
+      <label class="visually-hidden" for="suggest-email">Your email (optional)</label>
+      <input id="suggest-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="Email, if you'd like a reply (optional)">
+      <!-- Only bots fill this in: people never see it. -->
+      <div class="hp" aria-hidden="true"><label for="suggest-website">Leave this empty</label><input id="suggest-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-grad" type="submit">Send it</button>
+    </form>
+    <p class="waitlist-msg" id="msg-suggest" role="status">Only we see what you send. <a href="privacy.html#website-suggestions">How we use it</a>.</p>
+  </div>
+</section>
+
 <!-- FAQ (details/summary opens and closes without any JavaScript) -->
 <section class="section alt" id="faq">
   <div class="wrap narrow">

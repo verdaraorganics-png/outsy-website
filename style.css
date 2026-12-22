@@ -98,6 +98,15 @@ p { margin: 0; }
 .waitlist-msg { margin-top: 14px; font-size: 14px; color: var(--text-faint); max-width: 520px; }
 .waitlist-msg.ok { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; font-size: 16px; color: #FFFFFF; }
 .waitlist-msg.err { color: #FFB38A; }
+.suggest { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; max-width: 620px; }
+.suggest textarea, .suggest input { min-height: 54px; background: var(--card); border: 1px solid var(--input-border); border-radius: 14px; padding: 14px 18px; font: inherit; font-size: 16px; color: #FFFFFF; }
+.suggest textarea { min-height: 120px; resize: vertical; }
+.suggest textarea::placeholder, .suggest input::placeholder { color: var(--text-faint); }
+.suggest [aria-invalid="true"] { border-color: #FFB38A; }
+.suggest .btn { min-height: 54px; border-radius: 14px; padding: 0 26px; align-self: flex-start; }
+.suggest .btn[disabled] { opacity: 0.6; cursor: wait; }
+@media (max-width: 480px) { .suggest .btn { align-self: stretch; } }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .center .waitlist, .center .waitlist-msg { margin-left: auto; margin-right: auto; justify-content: center; }
 
 /* Phone preview in the hero */
