@@ -7,6 +7,8 @@ A plain website: HTML, one CSS file and a little JavaScript. No build tools, not
 | `index.html` | The home page | Yes, by hand |
 | `style.css` | Colours, fonts and layout for every page | Yes, by hand |
 | `site.js` | Sends the waitlist form to Supabase | Rarely |
+| `pages.js` | Makes switching between the home, privacy and terms pages quick | Rarely |
+| `motion.js` | The movement on the pages: things rising in, the map drawing, buttons that follow the mouse | Rarely |
 | `faq-figure.js` | The question mark drawing beside the FAQ (from Hairline, MIT licence) | No |
 | `privacy.html`, `terms.html` | Privacy policy and terms | **No.** Made from `src/lib/legal.ts` |
 | `config.js` | Supabase address + public key for the waitlist | **No.** Made from `.env` |

@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="motion.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -17,12 +18,14 @@
       <img src="images/icon-192.png" alt="" width="36" height="36">
       <span>Outsy</span>
     </a>
-    <a href="./">Back to home</a>
+    <a class="btn btn-line" href="./">Back to home</a>
   </div>
 </header>
 <main class="legal">
   <div class="wrap narrow">
-    <nav class="tabs" aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html" aria-current="page">Terms of use</a></nav>
+    <nav class="tabs" aria-label="Legal"><a class="btn btn-line" href="privacy.html">Privacy policy</a><a class="btn btn-line" href="terms.html" aria-current="page">Terms of use</a></nav>
+    <!-- pages.js swaps this part when you change between the two pages -->
+    <div class="doc">
     
     <h1 class="display">Terms of use</h1>
     <p class="faint">Last updated 21 December 2026</p>
@@ -53,6 +56,7 @@
 <h2 id="changes-and-the-law">Changes and the law</h2>
 <p>We may update these terms. For important changes we will tell you in the app and by email (and usually give about 2 weeks’ notice) and ask you to agree. Until you agree to the new terms, you can still browse events, read the terms and delete your account, but you can’t post events, say you’re going or follow people. Creating an account means you agree to the terms in force at the time.</p>
 <p>These terms are governed by the law of Queensland, Australia. Last updated: 21 December 2026.</p>
+    </div>
   </div>
 </main>
 <footer class="footer">
@@ -61,5 +65,6 @@
     <a href="mailto:hello@outsyapp.com">hello@outsyapp.com</a>
   </div>
 </footer>
+<script src="pages.js"></script>
 </body>
 </html>

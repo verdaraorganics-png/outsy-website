@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="motion.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -17,12 +18,14 @@
       <img src="images/icon-192.png" alt="" width="36" height="36">
       <span>Outsy</span>
     </a>
-    <a href="./">Back to home</a>
+    <a class="btn btn-line" href="./">Back to home</a>
   </div>
 </header>
 <main class="legal">
   <div class="wrap narrow">
-    <nav class="tabs" aria-label="Legal"><a href="privacy.html" aria-current="page">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
+    <nav class="tabs" aria-label="Legal"><a class="btn btn-line" href="privacy.html" aria-current="page">Privacy policy</a><a class="btn btn-line" href="terms.html">Terms of use</a></nav>
+    <!-- pages.js swaps this part when you change between the two pages -->
+    <div class="doc">
     
     <h1 class="display">Privacy policy</h1>
     <p class="faint">Last updated 21 December 2026</p>
@@ -73,6 +76,7 @@
 <ul><li>Delete your account: Account tab, then &quot;Delete my account&quot;.</li><li>Stop location: turn off location for the app in your phone&#39;s settings. The app still works without it.</li><li>Change your interests or gender answer (or pick &quot;Prefer not to say&quot;): Account tab.</li><li>See or correct your information: email hello@outsyapp.com. We will reply within 30 days. Your date of birth can only be corrected by contacting us.</li><li>Complaints: email hello@outsyapp.com first. If you are not happy with our answer, you can complain to the OAIC at oaic.gov.au or on 1300 363 992.</li></ul>
 <h2 id="changes-to-this-policy">Changes to this policy</h2>
 <p>We will update this policy when the app changes how it uses personal information, and tell you in the app (and, if you confirmed your email, by email) about important changes. We keep a record of which version of the terms you agreed to and when, for as long as you have an account. Last updated: 21 December 2026.</p>
+    </div>
   </div>
 </main>
 <footer class="footer">
@@ -81,5 +85,6 @@
     <a href="mailto:hello@outsyapp.com">hello@outsyapp.com</a>
   </div>
 </footer>
+<script src="pages.js"></script>
 </body>
 </html>
