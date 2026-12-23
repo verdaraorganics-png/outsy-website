@@ -7,6 +7,7 @@ A plain website: HTML, one CSS file and a little JavaScript. No build tools, not
 | `index.html` | The home page | Yes, by hand |
 | `style.css` | Colours, fonts and layout for every page | Yes, by hand |
 | `site.js` | Sends the waitlist form to Supabase | Rarely |
+| `faq-figure.js` | The question mark drawing beside the FAQ (from Hairline, MIT licence) | No |
 | `privacy.html`, `terms.html` | Privacy policy and terms | **No.** Made from `src/lib/legal.ts` |
 | `config.js` | Supabase address + public key for the waitlist | **No.** Made from `.env` |
 | `CNAME` | Tells GitHub Pages the site lives at outsyapp.com | No |
