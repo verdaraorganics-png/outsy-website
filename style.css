@@ -233,6 +233,8 @@ p { margin: 0; text-wrap: pretty; }
 .center h2 { margin: 24px auto 0; font-size: clamp(36px, 6vw, 56px); }
 .center .soft { margin-top: 16px; font-size: 18px; }
 .app-icon { border-radius: 24px; }
+.follow { margin-top: 32px; }
+.follow .btn { gap: 10px; }
 
 /* Footer */
 .footer { border-top: 1px solid var(--line); }

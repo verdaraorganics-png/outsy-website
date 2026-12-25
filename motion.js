@@ -28,7 +28,7 @@
     var items = all(
       '.section h2, .section .soft, .intro, .steps li, .inside-lead > div, .facts > div, .next > div, ' +
       '.org h2, .org p, .org li, .org .btn-row, .suggest, #suggest .waitlist-msg, .faq details, ' +
-      '.app-icon, #join .waitlist, #join .waitlist-msg'
+      '.app-icon, #join .waitlist, #join .waitlist-msg, .follow'
     );
     items.forEach(function (el) {
       el.classList.add('rise');
