@@ -1,0 +1,338 @@
+/* The look of outsyapp.com: near-black, greys and big slanted headings, with chrome as the one accent.
+   The shiny finish is kept for the main buttons, the big headline and the organisers block. Small
+   words and lines are plain silver, so they stay easy to read. Same colours as the app (src/lib/theme.ts).
+   Used by every page on the site (index.html, privacy.html, terms.html).
+   The Poppins font files are in fonts/ so the site doesn't load anything from Google. */
+
+@font-face { font-family: Poppins; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/poppins-400.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/poppins-500.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/poppins-600.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/poppins-700.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-style: italic; font-weight: 800; font-display: swap; src: url(fonts/poppins-800-italic.woff2) format('woff2'); }
+
+/* Brand colours in one place. Change one here and it changes everywhere. */
+:root {
+  --bg: #0B0B0D;          /* page background */
+  --bg-2: #101013;        /* alternate section background */
+  --card: #161618;        /* cards and inputs */
+  --raised: #1F1F23;
+  --line: #232328;        /* thin dividers */
+  --border: #3D3D45;      /* card borders */
+  --text: #ECEDF1;
+  --text-soft: #C3C4CC;
+  --text-faint: #A0A0AA;
+  --silver: #E4E7EC;      /* links, ticks and small highlights */
+  --on-chrome: #0B0B0D;   /* words on top of silver or chrome */
+  --glint: #A9C2F5;       /* the blue light on the edge of the logo: only for the box you're typing in */
+  /* The chrome finish on every button, the same in the app and the admin site: white on top, fading
+     once into a soft black at the bottom. The steps follow a smooth curve, so there's no visible line.
+     The darkest part is still light enough for black words (7:1). */
+  --chrome: linear-gradient(180deg, #FFFFFF 0%, #FCFDFD 10%, #F5F5F7 20%, #E9EAED 30%, #DADCE1 40%, #CACDD3 50%, #BABEC5 60%, #ABB0B9 70%, #9FA5AF 80%, #989DA9 90%, #959BA7 100%);
+  --faded-black: linear-gradient(180deg, #33353C 0%, #2D2F35 25%, #1F2024 50%, #111114 75%, #0B0B0D 100%);  /* the dark button on the chrome block */
+  --chrome-wide: linear-gradient(115deg, #EEF3FF 0%, #EBF0FC 4.2%, #E3E8F3 8.3%, #D8DDE7 12.5%, #CDD2DC 16.7%, #C6CBD4 20.8%, #C4C9D2 25%, #CBCFD7 29.2%, #D7DBE2 33.3%, #E6E9EE 37.5%, #F2F5F8 41.7%, #F7F9FC 45.8%, #F3F5F8 50%, #E6E9EE 54.2%, #D4D8DF 58.3%, #C3C8D1 62.5%, #B7BDC8 66.7%, #B4BAC5 70.8%, #B7BDC8 75%, #BEC4CF 79.2%, #C8CDD8 83.3%, #D2D8E1 87.5%, #DBE1EA 91.7%, #E2E7F0 95.8%, #E4E9F2 100%);
+  --chrome-words: linear-gradient(100deg, #FFFFFF 10%, #A9AFBA 38%, #FFFFFF 58%, #B9C3D6 82%, #FFFFFF);
+  --input-border: #74747F;  /* form fields: 3:1 against the page, so the box edge is visible */
+  --white: #FFFFFF;
+  --error: #FF9B9B;
+  --river: #2B3342;         /* the river on the example map */
+  /* Map pins: three metals, one per kind of event */
+  --pin-meet: #F1F3F7;
+  --pin-run: #A2A9B6;
+  --pin-on: #6B7280;
+  /* Motion: "glide" slows down gently, "spring" goes slightly past and settles */
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Poppins, system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--silver); }
+a:hover { color: var(--white); }
+img { max-width: 100%; }
+h1, h2, h3, h4 { color: var(--white); margin: 0; }
+h1, h2 { text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 760px; }
+
+/* Big italic headings, like the logo */
+.display { font-weight: 800; font-style: italic; letter-spacing: -0.02em; line-height: 1.08; }
+.soft { color: var(--text-soft); }
+.faint { color: var(--text-faint); font-size: 14px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* "Skip to content" link: hidden until someone tabs to it with a keyboard */
+.skip { position: absolute; left: 16px; top: -100px; z-index: 10; background: var(--white); color: var(--bg); font-weight: 600; padding: 12px 18px; border-radius: 12px; text-decoration: none; }
+.skip:focus { top: 16px; color: var(--bg); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; touch-action: manipulation; position: relative; isolation: isolate; overflow: hidden; translate: var(--lean, 0 0); transition: background-color 0.2s, box-shadow 0.4s var(--glide), translate 0.4s var(--glide), scale 0.45s var(--spring); }
+/* The soft light under the pointer (motion.js moves it) */
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle 90px at var(--x, 50%) var(--y, 50%), var(--glow), transparent); opacity: 0; transition: opacity 0.35s; }
+.btn-line { --glow: rgb(228 231 236 / 0.2); min-height: 44px; padding: 0 18px; font-size: 14px; border: 1px solid var(--border); background: transparent; color: var(--text); }
+@media (hover: hover) {
+  .btn:hover { scale: 1.03; }
+  .btn:hover::before { opacity: 1; }
+  .btn-grad:hover { box-shadow: 0 10px 30px -8px rgb(200 214 245 / 0.35); }
+  .btn-dark:hover { box-shadow: 0 12px 28px -12px #000; }
+}
+.btn:active { scale: 0.96; transition-duration: 0.2s, 0.2s, 0.2s, 0.12s; }
+.btn[disabled] { scale: 1; box-shadow: none; }
+.btn-grad { --glow: rgb(255 255 255 / 0.85); background: var(--chrome); color: var(--on-chrome); }
+.btn-grad:hover { color: var(--on-chrome); }
+.btn-dark { --glow: rgb(228 231 236 / 0.3); background: var(--faded-black); color: var(--white); }
+.btn-dark:hover { color: var(--white); }
+:focus-visible { outline: 3px solid var(--glint); outline-offset: 3px; }
+
+/* Top bar */
+/* Stays at the top as you scroll, with the page blurred behind it */
+.topbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: rgb(11 11 13 / 0.78); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--white); text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); }
+.brand span { font-weight: 800; font-style: italic; font-size: 24px; }
+.topnav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+.topnav a:not(.btn) { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; background: linear-gradient(var(--silver), var(--silver)) 0 32px / 0 2px no-repeat; transition: background-size 0.35s var(--glide), color 0.2s; }
+.topnav a:not(.btn):hover { background-size: 100% 2px; }
+@media (max-width: 760px) { .topnav a:not(.btn) { display: none; } }
+
+/* Sections */
+.section { padding: 120px 0; }
+.alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section h2 { font-size: clamp(32px, 5vw, 48px); max-width: 17em; }
+
+/* Heading on the left, content on the right. Stacks on phones. */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.split .soft { margin-top: 16px; font-size: 17px; max-width: 26em; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .section { padding: 72px 0; } }
+
+/* Hero: the phone runs off the bottom edge */
+.hero { overflow: clip; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; align-items: center; min-height: min(760px, calc(100svh - 73px)); }
+.hero-text { padding: 64px 0; }
+.hero h1 { font-size: clamp(40px, 5vw, 62px); }
+/* Chrome lettering. If someone uses high-contrast colours it stays plain. */
+@media not (forced-colors: active) {
+  .hero h1 { background: var(--chrome-words); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.12em 0.12em 0; }
+}
+.hero .lead { margin-top: 24px; font-size: 19px; max-width: 28em; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 0; }
+  .hero-text { padding: 48px 0; }
+}
+
+/* Waitlist form */
+.waitlist { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px; }
+.waitlist input { flex: 1 1 240px; min-height: 54px; background: var(--card); border: 1px solid var(--input-border); border-radius: 14px; padding: 0 18px; font: inherit; font-size: 16px; color: var(--white); }
+.waitlist input[aria-invalid="true"] { border-color: var(--error); }
+.waitlist input::placeholder { color: var(--text-faint); }
+.waitlist .btn { min-height: 54px; border-radius: 14px; padding: 0 26px; }
+.waitlist .btn[disabled] { background: var(--raised); color: var(--text-soft); cursor: wait; }
+@media (max-width: 480px) { .waitlist .btn { flex: 1 1 100%; } }  /* full-width button on phones: easier to hit with a thumb */
+.waitlist-msg { margin-top: 14px; font-size: 14px; color: var(--text-faint); max-width: 520px; }
+.waitlist-msg.ok { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; font-size: 16px; color: var(--white); }
+.waitlist-msg.err { color: var(--error); }
+.suggest { display: flex; flex-direction: column; gap: 10px; max-width: 620px; }
+.suggest textarea, .suggest input { min-height: 54px; background: var(--card); border: 1px solid var(--input-border); border-radius: 14px; padding: 14px 18px; font: inherit; font-size: 16px; color: var(--white); }
+.suggest textarea { min-height: 120px; resize: vertical; }
+.suggest textarea::placeholder, .suggest input::placeholder { color: var(--text-faint); }
+.suggest [aria-invalid="true"] { border-color: var(--error); }
+.suggest .btn { min-height: 54px; border-radius: 14px; padding: 0 26px; align-self: flex-start; }
+.suggest .btn[disabled] { background: var(--raised); color: var(--text-soft); cursor: wait; }
+@media (max-width: 480px) { .suggest .btn { align-self: stretch; } }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.center .waitlist, .center .waitlist-msg { margin-left: auto; margin-right: auto; justify-content: center; }
+
+/* Boxes you type in: a soft ring grows when you tap in */
+.waitlist input, .suggest textarea, .suggest input { transition: border-color 0.25s, box-shadow 0.35s var(--glide); }
+.waitlist input:hover, .suggest textarea:hover, .suggest input:hover { border-color: var(--silver); }
+.waitlist input:focus, .suggest textarea:focus, .suggest input:focus { outline: none; border-color: var(--glint); box-shadow: 0 0 0 3px rgb(169 194 245 / 0.4); }
+
+/* Phones: a black frame with a thin metal edge around a real picture of the app */
+.phone-col { align-self: end; justify-self: center; width: 100%; max-width: 372px; display: flex; flex-direction: column-reverse; gap: 16px; text-align: center; }
+.phone { border-radius: 52px 52px 0 0; padding: 1.5px 1.5px 0; background: linear-gradient(135deg, #F4F6FA, #5B606B 28%, #CDD2DB 52%, #4A4E57 76%, #A9C2F5); }
+.screen { border: 10px solid #000; border-bottom: 0; border-radius: 50px 50px 0 0; overflow: hidden; background: var(--bg); }
+.screen img { display: block; width: 100%; height: auto; }
+.hero .screen { height: 610px; }  /* the hero phone runs off the bottom of the section */
+.phone-full { border-radius: 44px; padding: 1.5px; }
+.phone-full .screen { border: 8px solid #000; border-radius: 42.5px; }
+
+/* Kinds of events, set big like the logo */
+.cats .wrap { padding-top: 64px; padding-bottom: 72px; }
+.cats ul { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 48px; font-size: clamp(32px, 5.6vw, 64px); color: var(--white); }
+@media (max-width: 600px) { .cats ul { flex-direction: column; gap: 8px; } }
+
+/* How it works: three steps side by side, each with its screen. On phones you swipe across. */
+.steps { margin: 56px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; }
+.steps li { counter-increment: step; display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+.steps li::before { content: counter(step); font-size: 48px; font-weight: 800; font-style: italic; line-height: 1; color: var(--silver); }
+.steps h3 { margin-top: 12px; font-size: 24px; font-weight: 600; line-height: 1.3; }
+.steps p { margin-top: 8px; font-size: 16px; color: var(--text-soft); }
+.steps .phone { margin-top: 32px; width: 100%; max-width: 333px; justify-self: start; }
+@media (max-width: 860px) {
+  .steps { grid-template-columns: repeat(3, min(78vw, 310px)); gap: 0 24px; margin: 40px -24px 0; padding: 0 24px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; }
+  .steps::-webkit-scrollbar { display: none; }
+  .steps li { scroll-snap-align: start; }
+}
+
+@media not (forced-colors: active) {
+  .steps li::before { background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; justify-self: start; align-self: start; padding: 0 0.15em 0.1em 0; }
+}
+
+/* Features: the map, two features beside it, four under it */
+.inside { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: center; margin-top: 48px; }
+.map { border-radius: 24px; overflow: hidden; background: var(--card); aspect-ratio: 16 / 10; }
+.map svg { display: block; width: 100%; height: 100%; }
+.map-street path { stroke: var(--border); stroke-width: 3; }
+.map-river { stroke: var(--river); stroke-width: 38; stroke-linecap: round; }
+.pin-meet { fill: var(--pin-meet); }
+.pin-run { fill: var(--pin-run); }
+.pin-on { fill: var(--pin-on); }
+.pin-dot { fill: var(--bg); }
+.inside-lead { display: grid; gap: 40px; }
+.inside-lead h3 { font-size: 24px; font-weight: 600; line-height: 1.3; }
+.inside-lead p { margin-top: 8px; font-size: 17px; color: var(--text-soft); }
+@media (max-width: 860px) { .inside { grid-template-columns: minmax(0, 1fr); } }
+.intro { margin-top: 16px; font-size: 19px; color: var(--text-soft); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; margin-top: 56px; }
+.facts h3, .next dt { font-size: 19px; font-weight: 600; color: var(--white); }
+.facts p, .next dd { margin: 4px 0 0; font-size: 16px; color: var(--text-soft); max-width: 32em; }
+@media (max-width: 600px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; } }
+
+/* Coming soon */
+.next { margin: 0; }
+.next > div { padding: 20px 0; border-top: 1px solid var(--border); }
+.next > div:first-child { border-top: 0; padding-top: 0; }
+
+/* Organisers: a sheet of chrome with black words. The one bright block on the page. */
+.org { background: var(--chrome-wide); color: #24252B; }
+.org h2, .org ul { color: var(--on-chrome); }
+.org :focus-visible { outline-color: var(--on-chrome); }
+.org .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 64px; align-items: center; padding-top: 96px; padding-bottom: 96px; }
+.org h2 { font-size: clamp(32px, 5vw, 56px); }
+.org p { margin-top: 20px; font-size: 17px; max-width: 34em; }
+.org ul { margin: 0 0 28px; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 17px; font-weight: 500; }
+/* Tick drawn in CSS (not a text symbol), so it looks the same on every phone */
+.org li { display: flex; align-items: center; gap: 16px; }
+.org li::before { content: ""; flex: none; width: 7px; height: 13px; margin: 0 3px 4px 4px; border: solid var(--on-chrome); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.org .btn { white-space: nowrap; }
+@media (max-width: 860px) { .org .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 72px; padding-bottom: 72px; } }
+
+/* FAQ */
+/* The question mark comes from Hairline (faq-figure.js). These are its line colours. */
+.figure { width: 460px; max-width: none; margin: 8px 0 0 -96px; --hairline-plate: var(--bg); --hairline-hi: var(--glint); --hairline-edge: var(--silver); --hairline-mid: var(--input-border); --hairline-lo: var(--border); --hairline-stroke: 1.2; }
+@media (max-width: 860px) { .figure { display: none; } }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 0; display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600; color: var(--white); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--silver); font-size: 24px; line-height: 1.2; transition: transform 0.45s var(--spring); }
+.faq details[open]:not(.closing) summary::after { transform: rotate(45deg); }
+.faq summary { transition: color 0.2s; }
+.faq summary:hover { color: var(--silver); }
+.faq p { padding-bottom: 24px; font-size: 16px; color: var(--text-soft); max-width: 36em; }
+
+/* Last waitlist form */
+.center { text-align: center; }
+.center h2 { margin: 24px auto 0; font-size: clamp(36px, 6vw, 56px); }
+.center .soft { margin-top: 16px; font-size: 18px; }
+.app-icon { border-radius: 24px; box-shadow: 0 0 0 1px var(--border); }
+.follow { margin-top: 32px; }
+.follow .btn { gap: 10px; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--line); }
+.footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; padding-top: 40px; padding-bottom: 40px; font-size: 14px; color: var(--text-faint); }
+.footer-about { flex: 1 1 320px; max-width: 480px; }
+.footer-about p { margin-top: 8px; }
+.footer nav { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 4px; }
+.footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer b { font-weight: 800; font-style: italic; font-size: 22px; color: var(--white); }
+
+/* Privacy policy and terms pages */
+.legal { padding: 64px 0 96px; }
+.legal h1 { font-size: clamp(36px, 6vw, 48px); margin-top: 28px; }
+.legal h2 { font-size: 22px; font-weight: 700; margin-top: 40px; }
+.legal p, .legal li { font-size: 16px; line-height: 1.7; color: #C9CACF; }
+.legal p { margin-top: 12px; }
+.legal ul { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs .btn[aria-current="page"] { --glow: rgb(255 255 255 / 0.85); background: var(--chrome); color: var(--on-chrome); border: 0; }
+.draft { background: var(--raised); color: var(--silver); padding: 12px 16px; border-radius: 12px; font-weight: 600; margin-top: 20px; }
+
+/* Motion (home page). motion.js puts "motion" on the page, and never does for people who have
+   "Reduce motion" on, so without it everything below is simply off and the page stands still. */
+@media screen {
+  /* Opening: the headline and phone come up as the page loads */
+  .motion .hero-text > * { animation: rise-in 0.9s var(--glide) backwards; }
+  .motion .hero-text > :nth-child(2) { animation-delay: 0.08s; }
+  .motion .hero-text > :nth-child(3) { animation-delay: 0.16s; }
+  .motion .hero-text > :nth-child(4) { animation-delay: 0.24s; }
+  .motion .hero .phone { animation: phone-in 1.2s var(--glide) 0.1s backwards; transform: perspective(1100px) rotateX(var(--nod, 0deg)) rotateY(var(--turn, 0deg)); transform-origin: 50% 100%; transition: transform 0.5s var(--glide); }
+
+  /* Rises in the first time you scroll to it */
+  .motion .rise { opacity: 0; translate: 0 36px; }
+  .motion .rise.in { opacity: 1; translate: 0 0; transition: opacity 0.7s var(--glide) var(--wait, 0ms), translate 0.9s var(--glide) var(--wait, 0ms); }
+  .motion .app-icon.rise { scale: 0.7; }
+  .motion .app-icon.rise.in { scale: 1; transition: opacity 0.4s, translate 0.9s var(--glide), scale 0.8s var(--spring); }
+
+  /* Categories light up as they come up the screen */
+  .motion .cats li { opacity: calc(0.22 + 0.78 * var(--lit, 1)); translate: 0 calc((1 - var(--lit, 1)) * 14px); }
+
+  /* The chrome block starts as a small bar in the middle and fills the page side to side as you
+     scroll. The words come in once there's room for them. The shine keeps sliding across. */
+  .motion .org { --shut: calc(1 - var(--open, 1)); position: relative; overflow: clip; clip-path: inset(calc(var(--shut) * 34%) calc(var(--shut) * 38%) round calc(var(--shut) * 90px)); }
+  .motion .org .wrap { position: relative; opacity: calc((var(--open, 1) - 0.83) * 6); scale: calc(0.8 + var(--open, 1) * 0.2); }
+  .motion .org::before { content: ""; position: absolute; inset: 0 auto 0 -40%; width: 360%; background: linear-gradient(90deg, #E9EDF6 0%, #E5E9F2 4.2%, #DBE0E9 8.3%, #CFD4DD 12.5%, #C6CBD4 16.7%, #C4C9D2 20.8%, #CACFD7 25%, #D7DBE2 29.2%, #E6E9EE 33.3%, #F2F4F8 37.5%, #F7F9FC 41.7%, #F4F6F9 45.8%, #EAEDF2 50%, #DCE0E6 54.2%, #CDD1D9 58.3%, #BFC5CE 62.5%, #B6BCC7 66.7%, #B4BAC5 70.8%, #B8BDC8 75%, #BFC5CF 79.2%, #CACFD9 83.3%, #D5DAE4 87.5%, #E0E4ED 91.7%, #E7EBF4 95.8%, #E9EDF6 100%) 0 0 / 50% 100% repeat-x; transform: skewX(-22deg); animation: chrome-slide 16s linear infinite paused; }
+  .motion .org.live::before { animation-play-state: running; }
+
+  /* Map: the river draws, the pins drop, then chrome light keeps flowing down the river */
+  .motion .map-river { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  .motion .map.in .map-river { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1); }
+  .motion .map [class^="pin-"] > * { opacity: 0; translate: 0 -46px; }
+  .motion .map.in [class^="pin-"] > * { opacity: 1; translate: 0 0; transition: opacity 0.25s calc(0.6s + var(--i) * 0.14s), translate 0.6s var(--spring) calc(0.6s + var(--i) * 0.14s); }
+  .motion .map { --lap: 6s; --start: 1.6s; }
+  .motion .map .light, .motion .map .ripple { stroke-linecap: round; opacity: 0; }
+  .motion .map .light { stroke: #EAF0FC; stroke-dasharray: var(--len) 3; stroke-dashoffset: 0.32; }
+  .motion .map .ripple { stroke: #A9AFBA; stroke-width: 2; }
+  .motion .map .ripple-a { --shine: 0.4; stroke-dasharray: 0.03 0.07; translate: 0 -8px; }
+  .motion .map .ripple-b { --shine: 0.28; stroke-dasharray: 0.02 0.08; translate: 0 9px; }
+  .motion .map .ring { stroke: var(--silver); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .motion .map.in .light { opacity: var(--shine); animation: river-light var(--lap) linear calc(var(--start) + (var(--len) - 0.32) / 1.32 * var(--lap)) infinite; }
+  .motion .map.in .ripple { opacity: var(--shine); transition: opacity 0.8s var(--start); animation: river-ripple 2.4s linear infinite; }
+  .motion .map.in .ripple-b { animation-duration: 3.4s; }
+  .motion .map.in [class^="pin-"] > * { animation: pin-hop var(--lap) linear calc(var(--start) + var(--at) / 1.32 * var(--lap)) infinite; }
+  .motion .map.in .ring { animation: pin-ring var(--lap) linear calc(var(--start) + var(--at) / 1.32 * var(--lap)) infinite; }
+  .motion .map:not(.live) * { animation-play-state: paused !important; }
+}
+/* Big screens: the opening drifts back as you scroll away */
+@media screen and (min-width: 861px) {
+  .motion .hero-text { opacity: calc(1 - var(--away, 0) * 1.1); translate: 0 calc(var(--away, 0) * 90px); }
+  .motion .phone-col { translate: 0 calc(var(--away, 0) * 50px); }
+}
+/* The light travels from just before the river's start to its end. Its layers are different
+   lengths, so each one's delay (above) is set to keep their fronts together. */
+@keyframes river-light { from { stroke-dashoffset: 0.32; } to { stroke-dashoffset: -1; } }
+@keyframes river-ripple { to { stroke-dashoffset: -0.1; } }
+@keyframes pin-hop { 0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); } 4% { transform: translateY(-13px); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); } 8% { transform: translateY(0); animation-timing-function: ease-out; } 10% { transform: translateY(-3px); animation-timing-function: ease-in; } 12%, 100% { transform: translateY(0); } }
+@keyframes pin-ring { 0%, 7% { opacity: 0; transform: scale(0.2); animation-timing-function: ease-out; } 8% { opacity: 0.9; transform: scale(0.3); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); } 26%, 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes chrome-slide { from { transform: skewX(-22deg) translateX(-50%); } to { transform: skewX(-22deg) translateX(0); } }
+@keyframes rise-in { from { opacity: 0; translate: 0 32px; } }
+@keyframes phone-in { from { opacity: 0; translate: 0 140px; } }
+@keyframes pop-in { from { opacity: 0; scale: 0.94; translate: 0 10px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .waitlist-msg.ok, .motion .hero-text .waitlist-msg.ok { animation: pop-in 0.6s var(--spring); }
+  .motion .doc { animation: rise-in 0.45s var(--glide); }
+  @view-transition { navigation: auto; }  /* a soft fade between the home, privacy and terms pages */
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .btn::before, .faq summary::after, .topnav a:not(.btn), .waitlist input, .suggest input, .suggest textarea { transition: none; }
+  .btn:hover, .btn:active { scale: 1; }
+}
